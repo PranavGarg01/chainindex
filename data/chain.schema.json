@@ -48,7 +48,12 @@
         "required": ["url", "isRecommended"],
         "properties": {
           "url": { "type": "string", "format": "uri", "pattern": "^https://" },
-          "isRecommended": { "type": "boolean" }
+          "isRecommended": { "type": "boolean" },
+          "readOnly": { "type": "boolean" }
+        },
+        "not": {
+          "required": ["readOnly"],
+          "properties": { "readOnly": { "const": true }, "isRecommended": { "const": true } }
         }
       }
     },

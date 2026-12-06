@@ -76,7 +76,10 @@ export function AddWalletButton({
   label?: string;
 }) {
   const [message, setMessage] = useState("");
+  const endpoint = rpcUrl ? chain.rpc.find((rpc) => rpc.url === rpcUrl) : chain.rpc[0];
+  const canAdd = endpoint && !endpoint.readOnly && chain.status !== "deprecated";
   const add = async () => {
+    if (!endpoint || !canAdd) return;
     if (!window.ethereum) {
       setMessage("No compatible wallet found");
       return;
@@ -89,7 +92,7 @@ export function AddWalletButton({
             chainId: `0x${chain.chainId.toString(16)}`,
             chainName: chain.name,
             nativeCurrency: chain.nativeCurrency,
-            rpcUrls: [rpcUrl ?? chain.rpc[0].url],
+            rpcUrls: [endpoint.url],
             blockExplorerUrls: chain.explorers.map((item) => item.url),
           },
         ],
@@ -111,7 +114,7 @@ export function AddWalletButton({
         onClick={add}
         aria-label={iconOnly ? label : undefined}
         title={iconOnly ? label : undefined}
-        disabled={!chain.rpc.length || chain.status === "deprecated"}
+        disabled={!canAdd}
       >
         {iconOnly ? (
           <WalletAddIcon />

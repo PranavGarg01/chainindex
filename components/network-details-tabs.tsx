@@ -286,13 +286,19 @@ export function NetworkDetailsTabs({
                       showCopyIcon
                     />
                     <LatencyValue result={latencyResults[rpc.url]} best={bestResult} />
-                    <AddWalletButton
-                      chain={chain}
-                      rpcUrl={rpc.url}
-                      compact
-                      iconOnly
-                      label={`Add ${chain.name} using this RPC`}
-                    />
+                    {rpc.readOnly ? (
+                      <span className="rpc-read-only" title="Cannot broadcast transactions">
+                        Read only
+                      </span>
+                    ) : (
+                      <AddWalletButton
+                        chain={chain}
+                        rpcUrl={rpc.url}
+                        compact
+                        iconOnly
+                        label={`Add ${chain.name} using this RPC`}
+                      />
+                    )}
                   </div>
                 ))}
               </div>
