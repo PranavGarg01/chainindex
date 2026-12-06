@@ -4,6 +4,7 @@ export type ChainStatus = "active" | "deprecated" | "unverified" | "coming_soon"
 export interface RpcEndpoint {
   url: string;
   isRecommended: boolean;
+  readOnly?: boolean;
 }
 
 export interface Chain {

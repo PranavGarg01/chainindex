@@ -1448,6 +1448,12 @@ kbd {
 .endpoint-detail-row > .wallet-action {
   justify-self: center;
 }
+.rpc-read-only {
+  justify-self: center;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: center;
+}
 .endpoint-check-controls {
   display: flex;
   align-items: center;

@@ -17100,7 +17100,8 @@
       },
       {
         "url": "https://api.blockvectra.com/v1/hyperevm_mainnet/public",
-        "isRecommended": false
+        "isRecommended": false,
+        "readOnly": true
       }
     ],
     "explorers": [

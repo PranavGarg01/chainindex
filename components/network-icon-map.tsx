@@ -164,5 +164,5 @@ export const networkIconByChainId: Record<number, NetworkIconComponent> = {
   13473: NetworkImmutable,
   240: NetworkCronosZkevm,
   4663: NetworkRobinhood,
-  999: NetworkHyperEvm
+  999: NetworkHyperEvm,
 };

@@ -29,6 +29,8 @@ The static website is generated in `out/` and can be served by any static file s
 
 Each network is a reviewable JSON file in `data/chains/`, named after its chain ID. The data contract is documented in `data/chain.schema.json`.
 
+For endpoints that cannot broadcast transactions, set `"readOnly": true` and keep `"isRecommended": false`. The directory still lets users copy and check these endpoints, but does not offer them for wallet setup.
+
 After changing a chain record, run:
 
 ```bash

@@ -36,7 +36,7 @@ const chainFields = new Set([
   "aliases",
 ]);
 const currencyFields = new Set(["name", "symbol", "decimals"]);
-const rpcFields = new Set(["url", "isRecommended"]);
+const rpcFields = new Set(["url", "isRecommended", "readOnly"]);
 const explorerFields = new Set(["name", "url"]);
 
 for (const file of files) {
@@ -74,6 +74,10 @@ for (const file of files) {
     if (!/^https:\/\//.test(rpc.url)) errors.push(`${file}: invalid RPC URL ${rpc.url}`);
     if (typeof rpc.isRecommended !== "boolean")
       errors.push(`${file}: RPC isRecommended must be boolean`);
+    if (rpc.readOnly !== undefined && typeof rpc.readOnly !== "boolean")
+      errors.push(`${file}: RPC readOnly must be boolean`);
+    if (rpc.readOnly === true && rpc.isRecommended)
+      errors.push(`${file}: a read-only RPC cannot be recommended`);
     if (urls.has(rpc.url)) errors.push(`${file}: duplicate RPC URL ${rpc.url}`);
     else urls.add(rpc.url);
   }
