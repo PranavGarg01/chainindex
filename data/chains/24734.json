@@ -24,7 +24,12 @@
       "isRecommended": false
     }
   ],
-  "explorers": [],
+  "explorers": [
+    {
+      "name": "MintMe.com Coin Explorer",
+      "url": "https://www.mintme.com/explorer"
+    }
+  ],
   "website": "https://www.mintme.com",
   "aliases": [
     "MINTME",
