@@ -34652,6 +34652,10 @@
       {
         "name": "Robinhood Chain Blockscout Explorer",
         "url": "https://robinhoodchain.blockscout.com"
+      },
+      {
+        "name": "hoodini",
+        "url": "https://explorer.hoodini.sh"
       }
     ],
     "website": "https://docs.robinhood.com/chain",
